@@ -1,5 +1,6 @@
 require('nvim-tree').setup({
-    -- netrw 已在 options 中禁用，无需再清空其不存在的 FileExplorer 事件组。
+    -- 由文件树禁用 netrw 并接管目录，无需清除 netrw 的事件组。
+    disable_netrw = true,
     hijack_netrw = false,
     renderer = {
         group_empty = true,

@@ -1,10 +1,26 @@
--- fzf 负责匹配，Neovim 缓冲区负责代码预览；无需 bat 或额外排序扩展。
-require('fzf-lua').setup({
-    'border-fused',
-    -- 100 表示不创建背景遮罩，与全局浮窗保持一致的干净外观。
-    winopts = { backdrop = 100 },
-    -- 尺寸和间距使用预设默认值；border-fused 自带融合圆角细边框。
-    files = { file_icons = true, git_icons = false },
-    grep = { file_icons = true, git_icons = false },
-})
-require('fzf-lua').register_ui_select()
+local original_select = vim.ui.select
+local function select(...)
+    require('fzf-lua')
+    return vim.ui.select(...)
+end
+vim.ui.select = select
+
+-- 保留插件原生的 :FzfLua 和补全，第一次 require 时应用配置。
+package.preload['fzf-lua'] = function(name)
+    package.preload[name] = nil
+    package.loaded[name] = nil -- 清除当前 require 标记，交回正常模块搜索。
+    local fzf = require(name)
+
+    -- 让 fzf-lua 注销选择器时恢复真正的原始选择器。
+    if vim.ui.select == select then
+        vim.ui.select = original_select
+    end
+    fzf.setup({
+        'border-fused',
+        winopts = { backdrop = 100 },
+        files = { file_icons = true, git_icons = false },
+        grep = { file_icons = true, git_icons = false },
+        ui_select = {},
+    })
+    return fzf
+end

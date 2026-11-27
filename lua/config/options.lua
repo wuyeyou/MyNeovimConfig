@@ -1,7 +1,4 @@
 -- 基础编辑。项目内的 .editorconfig 可覆盖缩进等选项。
--- 启动前关闭 netrw，由 nvim-tree 接管目录。
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 -- blink.pairs 已负责匹配括号高亮，避免内置 matchparen 重复扫描/覆盖颜色。
 vim.g.loaded_matchparen = 1
 vim.opt.number = true
