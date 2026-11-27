@@ -4,7 +4,7 @@ require('ibl').setup({
     exclude = {
         filetypes = {
             'alpha', 'NvimTree', 'fzf', 'help', 'checkhealth', 'lspinfo',
-            'packer', 'man', 'gitcommit', 'TelescopePrompt', 'TelescopeResults', '',
+            'man', 'gitcommit', '',
         },
     },
 })

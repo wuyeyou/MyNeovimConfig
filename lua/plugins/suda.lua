@@ -1,3 +1,4 @@
+-- 先安装下面的适配，随后由 plugin/suda.lua 用默认选项初始化一次。
 local suda = require('suda')
 
 -- 上游给受保护缓冲区绑定 Ctrl-s；保留本配置现有的函数签名快捷键。
@@ -39,22 +40,16 @@ suda.read = function(path, buf)
     return result
 end
 
--- 插件的 plugin/suda.lua 会自动 setup，清除默认钩子后只配置一次。
-vim.api.nvim_clear_autocmds({ group = suda.augroup })
-suda.setup({
-    auto_save = true,
-    auto_read = true,
-    prompt = '[sudo] password: ',
-})
-
--- 不可读文件可能无法触发 BufReadPost；在进入空的、未修改缓冲区时补一次读取。
+-- 不可读文件可能无法触发 BufReadPost；补读文件，目录留给文件树。
 vim.api.nvim_create_autocmd('BufEnter', {
     group = vim.api.nvim_create_augroup('config.suda.read', { clear = true }),
     callback = function(ev)
+        if vim.bo[ev.buf].buftype ~= '' or vim.bo[ev.buf].modified or vim.b[ev.buf].sudo_elevated then
+            return
+        end
         local path = vim.api.nvim_buf_get_name(ev.buf)
-        if vim.bo[ev.buf].buftype == '' and not vim.bo[ev.buf].modified
-            and not vim.b[ev.buf].sudo_elevated and suda.exists(path)
-            and not suda.is_readable(path) then
+        local stat = path ~= '' and vim.uv.fs_stat(path)
+        if stat and stat.type ~= 'directory' and vim.fn.filereadable(path) == 0 then
             suda.read(path, ev.buf)
         end
     end,
