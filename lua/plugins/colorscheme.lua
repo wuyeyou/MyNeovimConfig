@@ -26,10 +26,8 @@ require('catppuccin').setup({
             BlinkCmpMenuSelection = { bg = colors.green, fg = colors.base, bold = true },
             FzfLuaFzfPointer = { fg = colors.blue },
             AlphaFooter = { fg = colors.overlay0 },
-            -- 标签栏与顶部留白 winbar 均与编辑区同底色，让胶囊自然悬浮于顶部。
+            -- 标签栏与编辑区同底色，让胶囊标签自然悬浮于顶部。
             TabLineFill = { bg = colors.base },
-            WinBar = { bg = colors.base },
-            WinBarNC = { bg = colors.base },
             LspReferenceText = { bg = colors.surface1 },
             LspReferenceRead = { bg = colors.surface1 },
             LspReferenceWrite = { bg = colors.surface1, underline = true },
