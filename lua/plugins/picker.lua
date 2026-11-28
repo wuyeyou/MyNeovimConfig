@@ -17,9 +17,23 @@ package.preload['fzf-lua'] = function(name)
     end
     fzf.setup({
         'border-fused',
-        winopts = { backdrop = 100 },
-        files = { file_icons = true, git_icons = false },
-        grep = { file_icons = true, git_icons = false },
+        fzf_colors = true,
+        winopts = {
+            backdrop = 100,
+            preview = { layout = 'horizontal', wrap = true },
+        },
+        files = {
+            file_icons = true,
+            git_icons = false,
+            formatter = 'path.filename_first',
+            line_query = true,
+            hidden = false,
+        },
+        grep = {
+            file_icons = true,
+            git_icons = false,
+            formatter = 'path.filename_first',
+        },
         ui_select = {},
     })
     return fzf
