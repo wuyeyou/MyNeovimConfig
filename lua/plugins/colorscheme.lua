@@ -24,6 +24,7 @@ require('catppuccin').setup({
             FloatTitle = { fg = colors.blue, bg = colors.base, bold = true },
             BlinkCmpMenuBorder = { link = 'FloatBorder' },
             BlinkCmpMenuSelection = { bg = colors.green, fg = colors.base, bold = true },
+            FzfLuaFzfPointer = { fg = colors.blue },
             AlphaFooter = { fg = colors.overlay0 },
             LspReferenceText = { bg = colors.surface1 },
             LspReferenceRead = { bg = colors.surface1 },

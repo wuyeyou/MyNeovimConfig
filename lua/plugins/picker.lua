@@ -19,8 +19,16 @@ package.preload['fzf-lua'] = function(name)
         'border-fused',
         fzf_colors = true,
         winopts = {
+            width = 0.90,
+            height = 0.90,
+            row = 0.5,
+            col = 0.5,
             backdrop = 100,
-            preview = { layout = 'horizontal', wrap = true },
+            preview = {
+                layout = 'horizontal',
+                horizontal = 'right:50%',
+                wrap = true,
+            },
         },
         files = {
             file_icons = true,
