@@ -27,17 +27,17 @@ local function refresh_theme()
     local c = palettes.get_palette(is_light and 'latte' or 'mocha')
     local blend = color_utils.blend
 
-    local bar_bg = c.mantle
+    local bar_bg = c.base
     local active_bg = c.blue
     local active_fg = is_light and blend('#ffffff', c.base, 0.65) or c.crust
 
-    -- 柔和低对比度的非当前胶囊底色，避免生硬灰块，与 mantle 顶栏保持轻盈层次。
+    -- 柔和低对比度的非当前胶囊底色，自然悬浮于 base 顶栏之上。
     local inactive_bg = is_light
-        and blend(c.blue, blend(c.surface0, c.mantle, 0.72), 0.05)
-        or blend(c.surface0, c.base, 0.80)
+        and blend(c.blue, blend(c.surface0, c.base, 0.58), 0.05)
+        or c.surface0
 
     local hover_bg = is_light
-        and blend(c.blue, inactive_bg, 0.16)
+        and blend(c.blue, inactive_bg, 0.15)
         or blend(c.blue, c.surface0, 0.18)
 
     local modified_bg = is_light
@@ -385,4 +385,43 @@ require('cokeline').setup({
             on_click = function() end,
         },
     },
+})
+
+-- 仅在顶行非侧边栏编辑窗口增加 1 行原生 winbar 留白，拉开胶囊与正文首行间距且不影响下分屏。
+local function sync_winbar()
+    local show = vim.o.showtabline == 2
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+        if vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_config(win).relative == '' then
+            local ft = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
+            local is_top_editor = show
+                and vim.api.nvim_win_get_position(win)[1] == 1
+                and ft ~= 'NvimTree'
+                and ft ~= 'alpha'
+            local desired = is_top_editor and ' ' or ''
+            if vim.wo[win].winbar ~= desired then
+                vim.wo[win].winbar = desired
+            end
+        end
+    end
+end
+
+vim.api.nvim_create_autocmd(
+    { 'BufWinEnter', 'WinEnter', 'WinNew', 'WinResized', 'TabEnter', 'FileType', 'VimResized' },
+    {
+        group = vim.api.nvim_create_augroup('config.tabline.winbar', { clear = true }),
+        callback = sync_winbar,
+    }
+)
+vim.api.nvim_create_autocmd({ 'WinClosed', 'BufDelete' }, {
+    group = vim.api.nvim_create_augroup('config.tabline.winbar_deferred', { clear = true }),
+    callback = function()
+        vim.schedule(sync_winbar)
+    end,
+})
+vim.api.nvim_create_autocmd('OptionSet', {
+    group = vim.api.nvim_create_augroup('config.tabline.winbar_opt', { clear = true }),
+    pattern = 'showtabline',
+    callback = function()
+        vim.schedule(sync_winbar)
+    end,
 })

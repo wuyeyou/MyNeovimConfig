@@ -5,6 +5,12 @@ end
 
 vim.o.guifont = 'Maple Mono NF CN:h13'
 
+-- 窗口顶部留白让胶囊标签栏避免紧贴边框；底边与左右保持利落贴合。
+vim.g.neovide_padding_top = 10
+vim.g.neovide_padding_bottom = 0
+vim.g.neovide_padding_left = 0
+vim.g.neovide_padding_right = 0
+
 vim.keymap.set('c', '<C-v>', '<C-r>+', { desc = '粘贴系统剪贴板' })
 vim.keymap.set('c', '<C-BS>', '<C-w>', { desc = '删除前一个单词' })
 
