@@ -207,9 +207,7 @@ require('cokeline').setup({
                 fg = function()
                     return theme.sidebar_icon
                 end,
-                bg = function()
-                    return theme.bar_bg
-                end,
+                bg = 'NvimTreeNormal',
             },
             {
                 text = function()
@@ -219,9 +217,7 @@ require('cokeline').setup({
                 fg = function()
                     return theme.sidebar_fg
                 end,
-                bg = function()
-                    return theme.bar_bg
-                end,
+                bg = 'NvimTreeNormal',
                 bold = true,
             },
         },
