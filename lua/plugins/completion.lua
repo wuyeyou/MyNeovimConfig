@@ -1,7 +1,7 @@
 -- 补全包含语言服务器、文件路径、当前缓冲区和服务器返回的代码片段。
 -- Rust 匹配器由稳定版本自动下载；下载失败时保留可用的 Lua 回退。
 require('blink.cmp').setup({
-    keymap = { preset = 'default' }, -- Ctrl-y 确认，不占用 Enter / Tab 的普通编辑行为
+    keymap = { preset = 'super-tab' }, -- Tab 确认补全，也可跳转片段占位符
     completion = {
         documentation = {
             auto_show = true,
@@ -10,7 +10,10 @@ require('blink.cmp').setup({
         },
         menu = {
             border = 'rounded',
-            draw = { columns = { { 'label', 'label_description', gap = 1 }, { 'kind' } } },
+            draw = {
+                align_to = 'cursor',
+                columns = { { 'label', 'label_description', gap = 1 }, { 'kind' } },
+            },
         },
     },
     sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
