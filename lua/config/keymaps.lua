@@ -17,6 +17,17 @@ end
 
 map('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = '清除搜索高亮' })
 map('n', '<leader>w', '<cmd>write<CR>', { desc = '保存文件' })
+map('n', '<F5>', function()
+    vim.cmd.write()
+    if not vim.bo.modified then
+        vim.cmd.RunCode()
+    end
+end, { desc = '保存并运行代码' })
+map({ 'n', 't' }, '<F6>', function()
+    if vim.bo.buftype == 'terminal' and vim.bo.filetype == 'crunner' then
+        vim.cmd.RunClose()
+    end
+end, { desc = '关闭运行终端' })
 map('n', '<leader>ff', '<cmd>FzfLua files<CR>', { desc = '查找文件（当前目录）' })
 map('n', '<leader>fg', '<cmd>FzfLua live_grep<CR>', { desc = '搜索内容（当前目录）' })
 map('n', '<leader>fb', '<cmd>FzfLua buffers<CR>', { desc = '切换打开的文件' })

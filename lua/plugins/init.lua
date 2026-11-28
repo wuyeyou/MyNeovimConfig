@@ -33,6 +33,7 @@ vim.pack.add({
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter-context' },
     { src = 'https://github.com/sevenc-nanashi/neov-ime.nvim' },
     { src = 'https://github.com/LongYinStudio/suda.nvim' },
+    { src = 'https://github.com/CRAG666/code_runner.nvim' },
 }, { confirm = false })
 
 -- 先让插件进入 runtimepath，再依次加载各自配置。
@@ -51,3 +52,4 @@ require('plugins.suda')
 require('plugins.explorer')
 require('plugins.statusline')
 require('plugins.starter')
+require('plugins.runner')
