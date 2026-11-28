@@ -2,6 +2,8 @@
 -- blink.pairs 已负责匹配括号高亮，避免内置 matchparen 重复扫描/覆盖颜色。
 vim.g.loaded_matchparen = 1
 vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.fillchars:append({ eob = ' ' })
 vim.opt.signcolumn = 'yes'
 vim.opt.cursorline = true
 vim.opt.termguicolors = true
