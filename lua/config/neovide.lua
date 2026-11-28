@@ -5,6 +5,9 @@ end
 
 vim.o.guifont = 'Maple Mono NF CN:h13'
 
+vim.keymap.set('c', '<C-v>', '<C-r>+', { desc = '粘贴系统剪贴板' })
+vim.keymap.set('c', '<C-BS>', '<C-w>', { desc = '删除前一个单词' })
+
 -- 由插件保留细边框，前端不再为浮窗叠加投影和背景模糊。
 vim.g.neovide_floating_shadow = false
 vim.g.neovide_floating_blur_amount_x = 0.0
