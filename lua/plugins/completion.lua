@@ -3,6 +3,14 @@
 require('blink.cmp').setup({
     keymap = { preset = 'super-tab' }, -- Tab 确认补全，也可跳转片段占位符
     completion = {
+        list = {
+            selection = {
+                auto_insert = false,
+            },
+        },
+        ghost_text = {
+            enabled = true,
+        },
         documentation = {
             auto_show = true,
             auto_show_delay_ms = 300,
@@ -12,8 +20,19 @@ require('blink.cmp').setup({
             border = 'rounded',
             draw = {
                 align_to = 'cursor',
-                columns = { { 'label', 'label_description', gap = 1 }, { 'kind' } },
+                treesitter = { 'lsp' },
+                columns = {
+                    { 'label', 'label_description', gap = 1 },
+                    { 'kind_icon', 'kind' },
+                },
             },
+        },
+    },
+    signature = {
+        enabled = true,
+        window = {
+            border = 'rounded',
+            show_documentation = false,
         },
     },
     sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
