@@ -43,6 +43,10 @@
       "rev": "d4e030486d446419d836b1daa954cd1fbcb6a75e",
       "src": "https://github.com/sevenc-nanashi/neov-ime.nvim"
     },
+    "nvim-cokeline": {
+      "rev": "854849e6b853a6ee1f17d62c80ae37435cfb0a3e",
+      "src": "https://github.com/willothy/nvim-cokeline"
+    },
     "nvim-lspconfig": {
       "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
       "src": "https://github.com/neovim/nvim-lspconfig"
