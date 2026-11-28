@@ -28,6 +28,7 @@ vim.pack.add({
     { src = 'https://github.com/ibhagwan/fzf-lua' },
     { src = 'https://github.com/nvim-lualine/lualine.nvim' },
     { src = 'https://github.com/willothy/nvim-cokeline' },
+    { src = 'https://github.com/Bekaboo/dropbar.nvim' },
     { src = 'https://github.com/nvim-tree/nvim-tree.lua', version = vim.version.range('1') },
     -- 0.12 使用重写后的 main，不能使用旧的 configs.setup / ensure_installed。
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
@@ -53,5 +54,6 @@ require('plugins.suda')
 require('plugins.explorer')
 require('plugins.statusline')
 require('plugins.tabline')
+require('plugins.breadcrumbs')
 require('plugins.starter')
 require('plugins.runner')

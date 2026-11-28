@@ -5,7 +5,7 @@ require('lualine').setup({
         component_separators = '',
         section_separators = { left = '', right = '' },
         disabled_filetypes = { statusline = { 'alpha', 'NvimTree' } },
-        ignore_focus = { 'NvimTree' },
+        ignore_focus = { 'NvimTree', 'dropbar_menu', 'dropbar_menu_fzf' },
     },
     sections = {
         lualine_a = { 'mode' },
