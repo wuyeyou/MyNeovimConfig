@@ -5,6 +5,11 @@ require('blink.cmp').setup({
     completion = {
         list = {
             selection = {
+                preselect = function()
+                    return not require('blink.cmp').snippet_active({
+                        direction = 1,
+                    })
+                end,
                 auto_insert = false,
             },
         },
@@ -33,7 +38,14 @@ require('blink.cmp').setup({
             show_documentation = false,
         },
     },
-    sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
+    sources = {
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
+        providers = {
+            buffer = {
+                min_keyword_length = 3,
+            },
+        },
+    },
     fuzzy = { implementation = 'prefer_rust_with_warning' },
     cmdline = { enabled = false },
 })
