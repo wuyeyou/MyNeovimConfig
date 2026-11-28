@@ -26,7 +26,7 @@ vim.opt.splitbelow = true
 vim.opt.confirm = true
 vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
 vim.opt.winborder = 'rounded'
-vim.opt.laststatus = 3
+vim.opt.laststatus = 2
 vim.opt.cmdheight = 0
 vim.opt.showmode = false
 -- 停留 300ms 后触发引用高亮，不在每次按键时请求服务器。

@@ -16,6 +16,12 @@ for key, motion in pairs({ ['<Down>'] = 'gj', ['<Up>'] = 'gk' }) do
 end
 
 map('n', '<Esc>', '<cmd>nohlsearch<CR>', { desc = '清除搜索高亮' })
+map('n', '<Tab>', '<Plug>(cokeline-focus-next)', {
+    desc = '切换到下一个文件标签',
+})
+map('n', '<S-Tab>', '<Plug>(cokeline-focus-prev)', {
+    desc = '切换到上一个文件标签',
+})
 map('n', '<leader>w', '<cmd>write<CR>', { desc = '保存文件' })
 map('n', '<F5>', function()
     vim.cmd.write()
