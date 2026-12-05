@@ -2,7 +2,7 @@
 require('nvim-treesitter').setup({})
 vim.api.nvim_create_autocmd('FileType', {
     group = vim.api.nvim_create_augroup('config.treesitter', { clear = true }),
-    pattern = { 'c', 'cpp', 'python', 'java', 'lua', 'vim', 'help', 'markdown', 'query' },
+    pattern = { 'c', 'cpp', 'python', 'java', 'go', 'gomod', 'gowork', 'gosum', 'lua', 'vim', 'help', 'markdown', 'query' },
     callback = function(ev)
         local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
         if lang and vim.treesitter.language.add(lang) then

@@ -7,6 +7,7 @@ require('code_runner').setup({
         cpp = 'cd $dir && mkdir -p out && g++ ./$fileName -o out/$fileNameWithoutExt && ./out/$fileNameWithoutExt',
         java = 'cd $dir && mkdir -p out && javac -d out ./$fileName && java -cp out $fileNameWithoutExt',
         python = 'cd $dir && python3 -u ./$fileName',
+        go = 'cd $dir && mkdir -p out && go build -o out/$fileNameWithoutExt ./$fileName && ./out/$fileNameWithoutExt',
         -- setup 合并上游默认命令，这些语言待按需配置。
         javascript = false,
         sh = false,

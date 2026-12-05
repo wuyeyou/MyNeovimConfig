@@ -30,6 +30,7 @@ local servers = {
     pyright = 'pyright-langserver',
     ruff = 'ruff', -- Python 的格式化和 lint；类型检查和补全交给 Pyright
     jdtls = 'jdtls',
+    gopls = 'gopls',
 }
 for server, executable in pairs(servers) do
     if vim.fn.executable(executable) == 1 then

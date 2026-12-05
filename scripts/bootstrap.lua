@@ -11,7 +11,7 @@ assert(vim.wait(30000, function()
 end, 100), 'blink.cmp Rust 匹配器未就绪；请查看 :messages')
 local treesitter = require('nvim-treesitter')
 local languages = {
-    'c', 'cpp', 'python', 'java', 'lua', 'vim', 'vimdoc', 'markdown', 'markdown_inline', 'query',
+    'c', 'cpp', 'python', 'java', 'go', 'gomod', 'gowork', 'gosum', 'lua', 'vim', 'vimdoc', 'markdown', 'markdown_inline', 'query',
 }
 assert(treesitter.install(languages, { summary = true }):wait(180000), 'Tree-sitter 解析器安装失败')
 assert(treesitter.update(languages, { summary = true }):wait(180000), 'Tree-sitter 解析器更新失败')
